@@ -1,1 +1,766 @@
-<h1>Airel's Portfolio</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIREL EZARUL — Data Engineering Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Typography: Inter (Neo-Grotesk), Instrument Serif (Editorial Italic), JetBrains Mono (Technical Pills) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F3F0EA',
+            paperAlt: '#EBE6DC',
+            ink: '#111111',
+            stone: '#6E6B64',
+            hairline: '#D8D3C8',
+            cobalt: '#1438B8',
+            vermilion: '#E13B2B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth editorial transitions & tactile Swiss styling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F3F0EA;
+      color: #111111;
+    }
+
+    body.pure-white-mode {
+      background-color: #FFFFFF;
+    }
+
+    /* Kinetic Swiss geometric stripe graphic for Card 1 (SCST1133) */
+    .swiss-stripe-art {
+      background: repeating-linear-gradient(
+        0deg,
+        #0B1633 0px,
+        #0B1633 8px,
+        #F3F0EA 8px,
+        #F3F0EA 16px
+      );
+    }
+
+    .swiss-stripe-overlay {
+      background: repeating-linear-gradient(
+        0deg,
+        #E13B2B 0px,
+        #E13B2B 8px,
+        #0B1633 8px,
+        #0B1633 16px
+      );
+    }
+
+    /* Subtle dotted orb / moon cluster inspired by Airel's motif */
+    @keyframes orbitPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .orb-dot {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .orb-trigger:hover .orb-dot:nth-child(1) { transform: translate(-2px, 0) scale(1.15); }
+    .orb-trigger:hover .orb-dot:nth-child(2) { transform: translate(-1px, -2px) scale(1.08); }
+    .orb-trigger:hover .orb-dot:nth-child(3) { transform: translate(1px, 2px) scale(1.08); }
+    .orb-trigger:hover .orb-dot:nth-child(4) { transform: translate(2px, 0) scale(1.15); }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F0EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BDB7AB;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-ink selection:text-paper transition-colors duration-300">
+
+  <!-- Toast Notification (replaces alert() cleanly) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-ink text-paper font-mono text-xs px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- MAIN CONTAINER (Swiss Editorial Grid matching SLOWRAT composition) -->
+  <div id="main-portfolio-view" class="min-h-screen flex flex-col justify-between max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-7 pb-10">
+
+    <!-- =========================================================
+         TOP ASYMMETRIC 4-COLUMN HERO HEADER
+         ========================================================= -->
+    <header class="grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-x-6 items-start">
+
+      <!-- Column 1 (Left - 3 cols): Brand Wordmark + Italic Serif Subtitle + Action Link -->
+      <div class="md:col-span-3 flex flex-col items-start">
+        <a href="#top" onclick="showMainView(event)" class="text-xl sm:text-2xl font-extrabold tracking-[-0.04em] uppercase leading-none text-ink hover:opacity-75 transition-opacity">
+          AIREL EZARUL
+        </a>
+
+        <p class="font-serif italic text-[22px] sm:text-[24px] leading-[1.15] text-ink mt-4 max-w-[230px]">
+          Computer Science (Data Engineering) student at UTM.
+        </p>
+
+        <button
+          onclick="openAboutView()"
+          class="mt-5 font-serif italic text-[20px] leading-none text-ink underline underline-offset-4 decoration-1 hover:decoration-2 hover:opacity-75 transition-all cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <span>Get To Know Me</span>
+          <span class="font-sans not-italic text-sm">→</span>
+        </button>
+      </div>
+
+      <!-- Column 2 (Center-Left - 5 cols): Bold Statement Headline + Monospace Pill Badges -->
+      <div class="md:col-span-5 flex flex-col items-start">
+        <h1 class="text-[32px] sm:text-[40px] lg:text-[44px] font-bold tracking-[-0.035em] leading-[1.04] text-ink">
+          Building data pipelines, clean code, and systems engineered to scale.
+        </h1>
+
+        <!-- Pill Tag Row (Matches the circular/pill language badges in screenshot) -->
+        <div class="mt-5 flex flex-wrap items-center gap-1.5">
+          <span class="px-2.5 py-0.5 rounded-full border border-ink text-[10px] font-mono font-semibold tracking-wider uppercase bg-ink text-paper">
+            C++
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full border border-ink text-[10px] font-mono font-semibold tracking-wider uppercase hover:bg-ink hover:text-paper transition-colors">
+            SQL
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full border border-ink text-[10px] font-mono font-semibold tracking-wider uppercase hover:bg-ink hover:text-paper transition-colors">
+            PYTHON
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full border border-ink text-[10px] font-mono font-semibold tracking-wider uppercase hover:bg-ink hover:text-paper transition-colors">
+            UTM '30
+          </span>
+
+          <!-- Subtle Metadata Stamp (Matches small badge next to pills in screenshot) -->
+          <div class="ml-1.5 flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-widest text-stone leading-tight">
+            <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
+            <span>SCSTH · A26CS0037</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3 (Center-Right - 2.5 cols): Concise Academic Bio & Milestone Stamp -->
+      <div class="md:col-span-2 flex flex-col items-start text-[11.5px] leading-[1.45] text-ink/85">
+        <p>
+          First-year Data Engineering undergraduate at Universiti Teknologi Malaysia. Documenting coursework, algorithms, and real-world builds—from raw data to production.
+        </p>
+
+        <div class="mt-4 pt-3 border-t border-hairline w-full flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <!-- Dotted Moon / Data Node Icon -->
+            <svg class="w-5 h-5 text-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="8" stroke-dasharray="2 2.5" />
+              <circle cx="12" cy="12" r="3.5" fill="currentColor" />
+            </svg>
+            <div class="font-mono text-[9.5px] leading-tight uppercase tracking-wider text-stone">
+              <span class="block text-ink font-semibold">UTM Johor Bahru</span>
+              <span>Malaysia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 4 (Far-Right - 2 cols): Interactive 4-Orb Cluster (Matches "MENU" 4-circle pill trigger in screenshot) -->
+      <div class="md:col-span-2 flex md:justify-end items-start">
+        <div class="flex items-center gap-2">
+          <!-- Paper Tone Switcher (Warm Cream #F3F0EA vs Crisp White #FFFFFF) -->
+          <button
+            id="paper-toggle"
+            onclick="togglePaperTone()"
+            title="Switch between Warm Cream and Pure White paper"
+            class="px-2.5 py-1.5 rounded-full border border-hairline hover:border-ink text-[10px] font-mono uppercase tracking-wider text-stone hover:text-ink transition-colors cursor-pointer"
+          >
+            <span id="paper-label">Cream</span>
+          </button>
+
+          <!-- 4-Dot Cluster Pill Button (Matches the top-right 4-letter pill in SLOWRAT) -->
+          <button
+            onclick="openAboutView()"
+            aria-label="Open Profile & Navigation Menu"
+            class="orb-trigger bg-ink text-paper px-3 py-1.5 rounded-full inline-flex items-center gap-1 shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            <span class="orb-dot w-2 h-2 rounded-full bg-paper inline-block"></span>
+            <span class="orb-dot w-2 h-2 rounded-full bg-paper/75 inline-block"></span>
+            <span class="orb-dot w-2 h-2 rounded-full bg-paper/75 inline-block"></span>
+            <span class="orb-dot w-2 h-2 rounded-full bg-paper inline-block"></span>
+            <span class="ml-1 font-mono text-[10px] tracking-widest uppercase font-semibold">INFO</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         GENEROUS SWISS WHITESPACE SPACER
+         ========================================================= -->
+    <div class="h-20 sm:h-28 lg:h-36"></div>
+
+    <!-- =========================================================
+         "SELECTED WORK" SHOWCASE SECTION
+         ========================================================= -->
+    <main>
+      <!-- Section Sub-Header Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-y-4 md:gap-x-6 items-end mb-5">
+
+        <!-- Left Header (3 cols): Italic Serif "Selected work" + Uppercase Tag -->
+        <div class="md:col-span-3">
+          <h2 class="font-serif italic text-[26px] sm:text-[30px] leading-none text-ink">
+            Selected work
+          </h2>
+          <p class="mt-3 font-mono text-[10px] font-semibold tracking-[0.08em] uppercase text-ink">
+            DATA ENGINEERING &amp; LABS
+          </p>
+        </div>
+
+        <!-- Right Sub-Header & Interactive Filter Icons (9 cols) -->
+        <div class="md:col-span-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <p class="text-[12px] sm:text-[13px] leading-[1.45] text-ink/85 max-w-md">
+            Coursework labs, hardware prototypes, and data ecosystem case studies built during my first-year learning process at UTM.
+          </p>
+
+          <!-- Interactive Category Filter Pills (Echoes the 4 small technical icons on the right of SLOWRAT) -->
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Filter projects">
+            <button
+              onclick="filterProjects('all', this)"
+              class="filter-btn active px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-ink bg-ink text-paper transition-all cursor-pointer"
+            >
+              All (03)
+            </button>
+            <button
+              onclick="filterProjects('data', this)"
+              class="filter-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-hairline text-stone hover:border-ink hover:text-ink transition-all cursor-pointer"
+            >
+              Data
+            </button>
+            <button
+              onclick="filterProjects('systems', this)"
+              class="filter-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-hairline text-stone hover:border-ink hover:text-ink transition-all cursor-pointer"
+            >
+              Systems
+            </button>
+            <button
+              onclick="filterProjects('hardware', this)"
+              class="filter-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-hairline text-stone hover:border-ink hover:text-ink transition-all cursor-pointer"
+            >
+              Hardware
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           3-COLUMN ASYMMETRIC VISUAL SHOWCASE GRID (1 : 2 : 1.5 ratio)
+           ========================================================= -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+
+        <!-- CARD 1 (3 cols - Square/Geometric kinetic graphic like left card in screenshot) -->
+        <article
+          data-category="data"
+          onclick="openProjectModal('scst1133')"
+          class="project-card md:col-span-3 group cursor-pointer flex flex-col justify-between rounded-xl overflow-hidden border border-hairline bg-[#0B1633] text-paper transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <!-- Kinetic Geometric Artwork -->
+          <div class="relative h-64 sm:h-72 w-full swiss-stripe-art overflow-hidden p-5 flex flex-col justify-between">
+            <!-- Geometric red & navy circular/diagonal kinetic cutouts -->
+            <div class="w-28 h-28 rounded-full swiss-stripe-overlay border-4 border-[#0B1633] shadow-md transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12"></div>
+
+            <div class="self-end w-36 h-24 rounded-tl-3xl swiss-stripe-overlay border-t-4 border-l-4 border-[#F3F0EA] transition-transform duration-500 group-hover:-translate-x-1"></div>
+
+            <!-- Top-right index tag -->
+            <span class="absolute top-3.5 right-3.5 px-2 py-0.5 rounded-full bg-paper text-ink font-mono text-[10px] font-semibold">
+              01 · DATA
+            </span>
+          </div>
+
+          <!-- Card Caption Bar -->
+          <div class="p-4 bg-paper text-ink border-t border-hairline flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider">
+                SCST1133 · Airbnb &amp; Airflow
+              </h3>
+              <p class="text-[11.5px] text-stone mt-0.5">
+                Data Ingestion &amp; Pipeline Case Study
+              </p>
+            </div>
+            <span class="w-7 h-7 rounded-full border border-ink flex items-center justify-center text-xs group-hover:bg-ink group-hover:text-paper transition-colors shrink-0">
+              ↗
+            </span>
+          </div>
+        </article>
+
+        <!-- CARD 2 (5 cols - Wide Cobalt-Blue & Vermilion Framed UI Preview like center card in screenshot) -->
+        <article
+          data-category="systems"
+          onclick="openProjectModal('cpp-labs')"
+          class="project-card md:col-span-5 group cursor-pointer flex flex-col justify-between rounded-xl overflow-hidden border border-hairline transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <!-- Vibrant Vermilion Outer Frame with Tilted Cobalt-Blue Terminal UI Window -->
+          <div class="relative h-64 sm:h-72 w-full bg-gradient-to-tr from-[#D93829] via-[#E84C3D] to-[#F26A4B] p-5 sm:p-6 overflow-hidden flex items-end justify-center">
+            <span class="absolute top-3.5 right-3.5 z-10 px-2.5 py-0.5 rounded-full bg-paper text-ink font-mono text-[10px] font-semibold">
+              02 · SYSTEMS &amp; C++
+            </span>
+
+            <!-- Cobalt Blue UI Window (Directly inspired by center screen in SLOWRAT screenshot) -->
+            <div class="w-full h-[88%] bg-cobalt text-white rounded-t-lg shadow-2xl border border-white/20 p-4 sm:p-5 flex flex-col justify-between transform transition-transform duration-500 group-hover:scale-[1.03]">
+              <div class="flex items-center justify-between border-b border-white/20 pb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/40"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/40"></span>
+                  <span class="ml-2 font-mono text-[10px] tracking-widest uppercase text-white/80">
+                    LAB_MATRIX_SOLVER.CPP
+                  </span>
+                </div>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10">O(n log n)</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 my-auto pt-2">
+                <div class="col-span-7">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-white/70">
+                    STRUCTURED PROGRAMMING
+                  </p>
+                  <h4 class="text-sm sm:text-base font-bold leading-snug mt-1">
+                    Algorithmic Problem Solving &amp; Discrete Structures
+                  </h4>
+                  <div class="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] border-b border-white pb-0.5">
+                    <span>INSPECT SOURCE &amp; NOTES</span>
+                    <span>→</span>
+                  </div>
+                </div>
+
+                <!-- Right Geometric Schematic Box inside Blue Screen -->
+                <div class="col-span-5 border border-white/30 rounded p-2.5 font-mono text-[9.5px] leading-relaxed text-white/90 bg-white/5 flex flex-col justify-between">
+                  <div>
+                    <span class="text-amber-300">#include</span> &lt;vector&gt;<br/>
+                    <span class="text-sky-300">void</span> pipeline() &#123;<br/>
+                    &nbsp;&nbsp;parse_records();<br/>
+                    &#125;
+                  </div>
+                  <div class="text-[8.5px] text-white/60 border-t border-white/15 pt-1 mt-1">
+                    GCC · 0 ERRORS
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Caption Bar -->
+          <div class="p-4 bg-paper text-ink border-t border-hairline flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider">
+                C++ &amp; Discrete Structures Labs
+              </h3>
+              <p class="text-[11.5px] text-stone mt-0.5">
+                Pointers, File I/O, Logic Proofs &amp; Algorithmic Labs
+              </p>
+            </div>
+            <span class="w-7 h-7 rounded-full border border-ink flex items-center justify-center text-xs group-hover:bg-ink group-hover:text-paper transition-colors shrink-0">
+              ↗
+            </span>
+          </div>
+        </article>
+
+        <!-- CARD 3 (4 cols - Architectural/Hardware Editorial Card like right card in screenshot) -->
+        <article
+          data-category="hardware"
+          onclick="openProjectModal('sign-glove')"
+          class="project-card md:col-span-4 group cursor-pointer flex flex-col justify-between rounded-xl overflow-hidden border border-hairline bg-[#E6E2D8] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <!-- Editorial Hardware Prototype Illustration -->
+          <div class="relative h-64 sm:h-72 w-full p-5 flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#EAE6DD] to-[#DCD6C8]">
+            <!-- Subtle Cobalt Horizontal Accent Lines (echoing right image in screenshot) -->
+            <div class="absolute right-0 top-14 w-28 space-y-2 opacity-85">
+              <div class="h-1.5 bg-cobalt rounded-l"></div>
+              <div class="h-1.5 bg-cobalt rounded-l w-20 ml-auto"></div>
+              <div class="h-1.5 bg-cobalt rounded-l"></div>
+              <div class="h-1.5 bg-cobalt rounded-l w-16 ml-auto"></div>
+            </div>
+
+            <div class="flex items-center justify-between z-10">
+              <span class="px-2.5 py-0.5 rounded-full bg-ink text-paper font-mono text-[10px] font-semibold">
+                SILVER MEDAL · INNOAI
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-paper text-ink font-mono text-[10px] font-semibold border border-hairline">
+                03 · IOT
+              </span>
+            </div>
+
+            <!-- Clean Vector Schematic of Flex-Sensor Sign Language Glove -->
+            <div class="my-auto mx-auto z-10 flex flex-col items-center">
+              <div class="w-28 h-28 rounded-2xl bg-paper border border-ink/15 shadow-md flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                <svg class="w-16 h-16 text-ink" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                  <!-- Stylized Sensor Glove Circuit -->
+                  <rect x="18" y="28" width="28" height="24" rx="6" fill="#F3F0EA" />
+                  <path d="M22 28V14a2 2 0 1 1 4 0v14" />
+                  <path d="M28 28V10a2 2 0 1 1 4 0v18" />
+                  <path d="M34 28V12a2 2 0 1 1 4 0v16" />
+                  <path d="M40 28V17a2 2 0 1 1 4 0v13" />
+                  <path d="M18 36h-4a2 2 0 0 1-2-2v-5a2 2 0 1 1 4 0v3h2" />
+                  <!-- Flex Sensor Nodes -->
+                  <circle cx="24" cy="18" r="1.5" fill="#1438B8" stroke="none" />
+                  <circle cx="30" cy="15" r="1.5" fill="#1438B8" stroke="none" />
+                  <circle cx="36" cy="17" r="1.5" fill="#1438B8" stroke="none" />
+                  <circle cx="32" cy="40" r="4" stroke="#1438B8" />
+                </svg>
+              </div>
+              <span class="mt-2.5 font-mono text-[10px] uppercase tracking-widest text-ink/75">
+                ARDUINO · FLEX SENSORS · TTS
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Caption Bar -->
+          <div class="p-4 bg-paper text-ink border-t border-hairline flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider">
+                Sign-Language Smart Glove
+              </h3>
+              <p class="text-[11.5px] text-stone mt-0.5">
+                Fiesta STEM innoAI Assistive Hardware Prototype
+              </p>
+            </div>
+            <span class="w-7 h-7 rounded-full border border-ink flex items-center justify-center text-xs group-hover:bg-ink group-hover:text-paper transition-colors shrink-0">
+              ↗
+            </span>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- =========================================================
+         MINIMALIST EDITORIAL FOOTER
+         ========================================================= -->
+    <footer class="mt-12 pt-5 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-mono text-stone">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="text-ink font-semibold">© 2026 AIREL EZARUL BIN ZAMRI</span>
+        <span>B.Sc. Computer Science (Data Engineering) · UTM</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="https://github.com/airelezarul"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink hover:underline underline-offset-4"
+        >
+          GITHUB ↗
+        </a>
+        <a
+          href="https://www.linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink hover:underline underline-offset-4"
+        >
+          LINKEDIN ↗
+        </a>
+        <button
+          onclick="copyEmail()"
+          class="text-ink hover:underline underline-offset-4 cursor-pointer uppercase"
+        >
+          COPY EMAIL
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       CLEAN WHITE "GET TO KNOW ME" VIEW (Full-screen overlay matching your clean white bio preference)
+       ========================================================= -->
+  <div id="about-view" class="hidden fixed inset-0 z-40 bg-white text-ink overflow-y-auto">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+
+      <!-- Top Back Bar -->
+      <div class="flex items-center justify-between pb-6 border-b border-neutral-200">
+        <button
+          onclick="closeAboutView()"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 rounded-full border border-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
+        >
+          <span>←</span>
+          <span>Back to Portfolio</span>
+        </button>
+
+        <span class="font-mono text-xs text-neutral-500">
+          AIREL EZARUL · A26CS0037
+        </span>
+      </div>
+
+      <!-- Editorial Bio Header -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-4">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+            GET TO KNOW ME
+          </p>
+          <h2 class="font-serif italic text-4xl sm:text-5xl mt-2 leading-none">
+            Airel Ezarul bin Zamri
+          </h2>
+          <p class="mt-4 font-mono text-xs text-neutral-600 leading-relaxed">
+            1st Year Undergraduate<br/>
+            Bachelor of Computer Science (Data Engineering)<br/>
+            Universiti Teknologi Malaysia (UTM)
+          </p>
+        </div>
+
+        <div class="md:col-span-8 space-y-5 text-base sm:text-lg leading-relaxed text-neutral-800">
+          <p>
+            Hi! I’m Airel, a first-year Data Engineering student at Universiti Teknologi Malaysia (UTM), Johor Bahru. I’m currently building this e-portfolio from scratch as a living archive of my learning journey—from foundational C++ algorithms and discrete structures to large-scale data pipelines.
+          </p>
+          <p class="text-sm sm:text-base text-neutral-600">
+            Outside of lectures and coding labs, I’m active in student leadership and sports—serving on the Organizing Committee for Youth Experience (OC YXP) with AIESEC in Johor Bahru, alongside captaining and organizing student athletics.
+          </p>
+
+          <!-- Clean Bento Grid of Experience & Coursework -->
+          <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl border border-neutral-200 bg-neutral-50">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">ACADEMICS · YEAR 1</span>
+              <h3 class="font-bold text-base mt-1">UTM Data Engineering (SCSTH)</h3>
+              <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                Focusing on Structured Programming (C++), Discrete Structures, Digital Logic, and Data Engineering Ecosystems (SCST1133).
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-neutral-200 bg-neutral-50">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">LEADERSHIP · 2026</span>
+              <h3 class="font-bold text-base mt-1">AIESEC in Johor Bahru</h3>
+              <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                Organizing Committee — Youth Experience (OC YXP), coordinating student exchange initiatives and youth development programs.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-neutral-200 bg-neutral-50">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">INNOVATION AWARD</span>
+              <h3 class="font-bold text-base mt-1">Silver Medal · Fiesta STEM innoAI</h3>
+              <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                Engineered an Arduino-based sign-language glove using flex sensors to convert hand gestures into real-time speech output.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-neutral-200 bg-neutral-50">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">ATHLETICS &amp; TEAMWORK</span>
+              <h3 class="font-bold text-base mt-1">Student Sports Leadership</h3>
+              <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                Experienced student-athlete and team leader across basketball and track events, bringing discipline and team execution into engineering projects.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CASE STUDY DETAIL MODAL
+       ========================================================= -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeProjectModal(event)">
+    <div class="bg-paper text-ink border border-ink rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-hairline pb-4">
+        <div>
+          <span id="modal-tag" class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-ink text-paper">
+            CASE STUDY
+          </span>
+          <h3 id="modal-title" class="font-serif italic text-3xl mt-2 leading-tight">
+            Project Title
+          </h3>
+        </div>
+        <button
+          onclick="closeProjectModal()"
+          class="w-8 h-8 rounded-full border border-ink flex items-center justify-center text-sm hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p id="modal-summary" class="mt-4 text-sm leading-relaxed text-ink/85">
+        Project description goes here.
+      </p>
+
+      <div class="mt-5">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-stone mb-2">
+          KEY LEARNING OUTCOMES &amp; STACK
+        </p>
+        <div id="modal-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+        <a
+          id="modal-repo-link"
+          href="https://github.com/airelezarul"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs uppercase tracking-wider underline underline-offset-4 hover:opacity-75"
+        >
+          View on GitHub ↗
+        </a>
+        <button
+          onclick="closeProjectModal()"
+          class="px-4 py-1.5 rounded-full bg-ink text-paper font-mono text-xs uppercase tracking-wider cursor-pointer hover:opacity-90"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+       ========================================================= -->
+  <script>
+    // Project case study data
+    const projectDetails = {
+      'scst1133': {
+        tag: '01 · DATA ENGINEERING ECOSYSTEM',
+        title: 'SCST1133 — Airbnb & Apache Airflow Case Study',
+        summary:
+          'An architectural deep-dive into how modern data-driven platforms ingest, transform, and orchestrate petabytes of listing and pricing telemetry. Explored DAG scheduling, data warehousing stages, and automated quality checks.',
+        pills: ['Apache Airflow', 'ETL Pipelines', 'Data Warehousing', 'SCST1133', 'UTM'],
+        repo: 'https://github.com/airelezarul/scst1133',
+      },
+      'cpp-labs': {
+        tag: '02 · SYSTEMS & ALGORITHMS',
+        title: 'C++ Structured Programming & Discrete Labs',
+        summary:
+          'A curated repository of first-year Computer Science laboratory exercises built in VS Code—covering multi-dimensional arrays, file I/O stream parsing, modular functions, and discrete logic verification.',
+        pills: ['C++17', 'Data Structures', 'File I/O', 'Discrete Math', 'VS Code'],
+        repo: 'https://github.com/airelezarul',
+      },
+      'sign-glove': {
+        tag: '03 · ASSISTIVE HARDWARE · SILVER MEDAL',
+        title: 'Arduino Sign-Language Translation Glove',
+        summary:
+          'Awarded Silver Medal at Fiesta STEM innoAI. Designed a wearable microcontroller prototype equipped with finger-mounted flex sensors that map real-time hand posture analog readings into spoken audio phrases.',
+        pills: ['Arduino C++', 'Flex Sensors', 'Embedded Systems', 'innoAI Silver'],
+        repo: 'https://github.com/airelezarul',
+      },
+    };
+
+    // Filter showcase cards
+    function filterProjects(category, btnElement) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach((btn) => {
+        btn.classList.remove('bg-ink', 'text-paper', 'border-ink');
+        btn.classList.add('border-hairline', 'text-stone');
+      });
+
+      btnElement.classList.remove('border-hairline', 'text-stone');
+      btnElement.classList.add('bg-ink', 'text-paper', 'border-ink');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach((card) => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+          card.style.pointerEvents = 'auto';
+        } else {
+          card.style.opacity = '0.28';
+          card.style.transform = 'scale(0.98)';
+          card.style.pointerEvents = 'none';
+        }
+      });
+    }
+
+    // Open project detail modal
+    function openProjectModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-summary').textContent = data.summary;
+      document.getElementById('modal-repo-link').href = data.repo;
+
+      const pillsContainer = document.getElementById('modal-pills');
+      pillsContainer.innerHTML = '';
+      data.pills.forEach((pill) => {
+        const span = document.createElement('span');
+        span.className = 'px-2.5 py-0.5 rounded-full border border-ink text-[10px] font-mono uppercase';
+        span.textContent = pill;
+        pillsContainer.appendChild(span);
+      });
+
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal(event) {
+      if (!event || event.target.id === 'project-modal') {
+        document.getElementById('project-modal').classList.add('hidden');
+      }
+    }
+
+    // Open & Close clean white "Get To Know Me" view
+    function openAboutView() {
+      document.getElementById('about-view').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAboutView() {
+      document.getElementById('about-view').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showMainView(event) {
+      if (event) event.preventDefault();
+      closeAboutView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle between Warm Cream (#F3F0EA) and Crisp Pure White (#FFFFFF)
+    function togglePaperTone() {
+      const isWhite = document.body.classList.toggle('pure-white-mode');
+      document.getElementById('paper-label').textContent = isWhite ? 'White' : 'Cream';
+      showToast(isWhite ? 'Switched to Pure White background' : 'Switched to Warm Cream paper');
+    }
+
+    // Copy email safely without alert()
+    function copyEmail() {
+      const email = 'airelezarul@graduate.utm.my';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied ' + email);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeAboutView();
+      }
+    });
+  </script>
+</body>
+</html>
