@@ -1,0 +1,23 @@
+# airelezarul.github.io — Activity Log
+
+Tracking updates, site builds, and engineering milestones for **airelezarul.github.io**.
+
+| Date | Category | Summary | Reference / Notes |
+| :--- | :--- | :--- | :--- |
+| `2026-12-13` | `Site` | Initialized README activity log and documentation structure | `README.md` |
+| `YYYY-MM-DD` | `Feature` | Added or updated portfolio / data engineering project showcase | Commit / PR `#` |
+| `YYYY-MM-DD` | `Fix` | Resolved layout, styling, or build issue | Commit / PR `#` |
+| `YYYY-MM-DD` | `Docs` | Updated project notes, architecture summary, or links | Commit / PR `#` |
+
+---
+
+## Recent Highlights
+
+* **Data & Software Projects:** Document key pipelines, scripts, or web app milestones as you ship them.
+* **Site & UI:** Note design updates, performance tweaks, or new pages published to GitHub Pages.
+
+## How to Update This Log
+
+1. Open `https://github.com/airelezarul/airelezarul.github.io/activity` or run `git log -n 10 --oneline` locally.
+2. Add a new row at the top of the table with the date (`YYYY-MM-DD`), type (`Feature`, `Fix`, `Docs`, `Site`), and a short summary.
+3. Commit and push to update your repository README.
